@@ -11,11 +11,15 @@ OCV_3RD = $(OCV_INST)/lib/opencv5/3rdparty
 PKG_CPPFLAGS = -I$(OCV_INST)/include/opencv5
 # Recursively expanded: the wildcard is evaluated at link time, after the
 # build, and picks up the IPP libraries only when they were built.
+# --exclude-libs keeps OpenCV's symbols private; lld, the linker of Rtools
+# for arm64, does not have it (nor needs it: R lists the symbols to export)
+HIDE_LIBS = $(shell "$(R_HOME)/bin$(R_ARCH_BIN)/Rscript" -e \
+  "if (R.version[['arch']] != 'aarch64') cat('-Wl,--exclude-libs,ALL')")
 PKG_LIBS = $(OCV_LIB)/libopencv_imgproc.a $(OCV_LIB)/libopencv_geometry.a \
   $(OCV_LIB)/libopencv_flann.a $(OCV_LIB)/libopencv_core.a \
   $(wildcard $(OCV_3RD)/libipphal.a $(OCV_3RD)/libippiw.a \
     $(OCV_3RD)/libippicv.a) $(OCV_3RD)/libzlib.a \
-  -Wl,--exclude-libs,ALL -lpthread -lole32
+  $(HIDE_LIBS) -lpthread -lole32
 
 all: $(SHLIB) opencv-copy
 

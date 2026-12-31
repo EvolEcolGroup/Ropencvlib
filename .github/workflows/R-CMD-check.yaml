@@ -1,5 +1,5 @@
-# R CMD check on Linux, macOS (arm64, so without IPP) and Windows (Rtools,
-# without IPP). Building OpenCV takes most of the time.
+# R CMD check on Linux, macOS (arm64, so without IPP) and Windows (x86-64
+# and arm64, Rtools, without IPP). Building OpenCV takes most of the time.
 on:
   push:
     branches: [main, dev]
@@ -21,6 +21,7 @@ jobs:
           - {os: ubuntu-latest, r: 'release'}
           - {os: macos-latest, r: 'release'}
           - {os: windows-latest, r: 'release'}
+          - {os: windows-11-arm, r: 'release'}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes

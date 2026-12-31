@@ -97,9 +97,14 @@ libs <- function() {
   # there (CoCreateGuid); macOS imgcodecs links AppKit. On Linux and Windows
   # (GNU ld), --exclude-libs,ALL keeps static OpenCV, codec and IPP symbols
   # private to the package's shared object so they cannot clash with other
-  # packages or system libraries.
+  # packages or system libraries. Windows on arm64 links with lld, which does
+  # not have that option (nor needs it: R lists the symbols a DLL exports).
   sys_libs <- if (.Platform$OS.type == "windows") {
-    "-Wl,--exclude-libs,ALL -lpthread -lole32"
+    if (identical(R.version[["arch"]], "aarch64")) {
+      "-lpthread -lole32"
+    } else {
+      "-Wl,--exclude-libs,ALL -lpthread -lole32"
+    }
   } else if (identical(Sys.info()[["sysname"]], "Darwin")) {
     "-ldl -lpthread -lm -framework AppKit"
   } else if (identical(Sys.info()[["sysname"]], "Linux")) {
