@@ -1,5 +1,6 @@
 # Ropencvlib (development version)
 
+* fix the installation on Windows arm64, whose linker has no `--exclude-libs`
 * adds the `imgcodecs` module with bundled PNG (`libpng`), JPEG
   (`libjpeg-turbo`), TIFF (`libtiff`) and WebP (`libwebp`) codecs (plus
   built-in BMP and GIF), so downstream packages can call `cv::imread()`

@@ -40,5 +40,5 @@ compiling in seconds.
   libraries and licences to `opencv/` in the installed package.
 - `cflags()` and `libs()` print the flags for other packages' `Makevars`
   (full paths to the `.a` files in link order, `-framework AppKit` on macOS,
-  and `-Wl,--exclude-libs,ALL` on Linux and Windows to keep static OpenCV,
+  and `-Wl,--exclude-libs,ALL` on Linux and x86-64 Windows to keep static OpenCV,
   codec and IPP symbols private to each downstream shared object).
