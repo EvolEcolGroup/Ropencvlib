@@ -1,0 +1,3 @@
+#!/bin/sh
+# Remove the OpenCV build from the source tree (run by R CMD build).
+rm -rf src/opencv-build src/opencv-install src/opencv.stamp src/*.o src/*.so

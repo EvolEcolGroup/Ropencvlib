@@ -1,0 +1,25 @@
+Package: Ropencvlib
+Title: The 'OpenCV' Library for R Packages
+Version: 0.0.0.9002
+Authors@R: c(
+    person("Andrea", "Manica", role = c("aut", "cre"), email = "am315@cam.ac.uk"),
+    person("OpenCV team", role = c("ctb", "cph"),
+           comment = "OpenCV and bundled third-party libraries in src/opencv (see inst/COPYRIGHTS)"),
+    person("Intel Corporation", role = "cph",
+           comment = "IPP-ICV, optionally downloaded when OpenCV is built on x86-64"))
+Description: Builds the core, image processing and image codec modules of the
+    'OpenCV' computer vision library <https://opencv.org> from the source it
+    ships, as static libraries, and gives other packages the compiler and
+    linker flags to use them from C++ code.
+License: Apache License (== 2.0)
+Copyright: file inst/COPYRIGHTS
+URL: https://github.com/EvolEcolGroup/Ropencvlib
+BugReports: https://github.com/EvolEcolGroup/Ropencvlib/issues
+Encoding: UTF-8
+SystemRequirements: CMake (>= 3.16), GNU make, C++17
+Suggests:
+    Rcpp,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2

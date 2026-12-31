@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+src/opencv-build/
+src/opencv-install/
+src/opencv.stamp
+src/*.o
+src/*.so
+src/*.dll
+src/opencv/.cache/
+.claude/settings.local.json

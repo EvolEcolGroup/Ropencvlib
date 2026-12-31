@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.claude$
+^\.github$
+^dev_notes$
+^LICENSE\.md$
+^tools/vendor_opencv\.sh$
+^src/opencv-build$
+^src/opencv-install$
+^src/opencv\.stamp$
+^src/opencv/\.cache$

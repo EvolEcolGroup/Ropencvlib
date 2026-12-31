@@ -1,0 +1,36 @@
+# Windows (Rtools): as Makevars, without libdl. Build the vendored OpenCV with CMake (build_opencv.sh) before compiling
+# Ropencvlib's own code, then copy its headers, static libraries and
+# licences into the installed package (opencv/), where cflags() and libs()
+# point other packages.
+CXX_STD = CXX17
+
+OCV_INST = opencv-install
+OCV_LIB = $(OCV_INST)/lib
+OCV_3RD = $(OCV_INST)/lib/opencv5/3rdparty
+
+PKG_CPPFLAGS = -I$(OCV_INST)/include/opencv5
+# Recursively expanded: the wildcard is evaluated at link time, after the
+# build, and picks up the IPP libraries only when they were built.
+PKG_LIBS = $(OCV_LIB)/libopencv_imgproc.a $(OCV_LIB)/libopencv_geometry.a \
+  $(OCV_LIB)/libopencv_flann.a $(OCV_LIB)/libopencv_core.a \
+  $(wildcard $(OCV_3RD)/libipphal.a $(OCV_3RD)/libippiw.a \
+    $(OCV_3RD)/libippicv.a) $(OCV_3RD)/libzlib.a \
+  -Wl,--exclude-libs,ALL -lpthread -lole32
+
+all: $(SHLIB) opencv-copy
+
+$(OBJECTS): opencv.stamp
+
+# OpenCV is built with R's compilers
+opencv.stamp:
+	CMAKE="$(CMAKE)" CC="$(CC)" CXX="$(CXX17)" sh ../tools/build_opencv.sh
+
+opencv-copy: $(SHLIB)
+	mkdir -p "$(R_PACKAGE_DIR)/opencv"
+	cp -R $(OCV_INST)/include $(OCV_INST)/lib "$(R_PACKAGE_DIR)/opencv/"
+	cp -R $(OCV_INST)/share/licenses "$(R_PACKAGE_DIR)/opencv/"
+	cp opencv/LICENSE "$(R_PACKAGE_DIR)/opencv/licenses/opencv5/opencv-LICENSE"
+	cp opencv/COPYRIGHT "$(R_PACKAGE_DIR)/opencv/licenses/opencv5/opencv-COPYRIGHT"
+	cp opencv/3rdparty/libwebp/COPYING "$(R_PACKAGE_DIR)/opencv/licenses/opencv5/libwebp-COPYING"
+
+.PHONY: all opencv-copy

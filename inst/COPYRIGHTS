@@ -1,0 +1,65 @@
+Ropencvlib itself is licensed under the Apache License 2.0. It ships part of
+the source of other open-source projects, and on x86-64 Linux and macOS its
+build optionally downloads Intel IPP-ICV. Full licence texts for built
+components are installed in opencv/licenses/opencv5/ when the package is built.
+
+This software is based in part on the work of the Independent JPEG Group.
+
+OpenCV 5.1.0 (src/opencv: CMake scripts, the core, imgproc, geometry, flann
+and imgcodecs modules, and the IPP hardware abstraction layer)
+  Copyright (C) 2000-2026, OpenCV team and contributors (see src/opencv/COPYRIGHT)
+  Apache License 2.0: src/opencv/LICENSE, src/opencv/COPYRIGHT
+  https://github.com/opencv/opencv
+
+FLANN (in src/opencv/modules/flann)
+  Copyright 2008-2011 Marius Muja and David G. Lowe
+  BSD 3-clause licence: in src/opencv/modules/flann/
+
+Carotene HAL (in src/opencv/hal/carotene; vendored with OpenCV, disabled at build)
+  Copyright (C) 2014-2015, NVIDIA Corporation
+  BSD 3-clause licence: in src/opencv/hal/carotene/
+
+SoftFloat (in src/opencv/modules/core)
+  Copyright 2011-2017 The Regents of the University of California
+  BSD 3-clause licence: in src/opencv/modules/core/
+
+zlib 1.3.2 (src/opencv/3rdparty/zlib)
+  Copyright (C) 1995-2026 Jean-loup Gailly and Mark Adler
+  zlib licence: src/opencv/3rdparty/zlib/LICENSE
+
+dlpack (src/opencv/3rdparty/dlpack, headers)
+  Copyright 2017 by Contributors
+  Apache License 2.0: src/opencv/3rdparty/dlpack/LICENSE
+
+OpenCL 1.2 and Vulkan headers (src/opencv/3rdparty/include)
+  Copyright (c) 2008-2023 The Khronos Group Inc.
+  Khronos MIT-style licence (src/opencv/3rdparty/include/opencl/LICENSE.txt)
+  and Apache License 2.0 (src/opencv/3rdparty/include/vulkan/)
+
+libpng 1.6.57 (src/opencv/3rdparty/libpng)
+  Copyright (c) 1995-2026 The PNG Reference Library Authors, Cosmin Truta,
+  Glenn Randers-Pehrson, Andreas Dilger, and Guy Eric Schalnat, Group 42, Inc.
+  PNG Reference Library License version 2: src/opencv/3rdparty/libpng/LICENSE
+
+libjpeg-turbo 3.1.2 (src/opencv/3rdparty/libjpeg-turbo)
+  Copyright (C) 1991-2024 Thomas G. Lane, Guido Vollbeding, D. R. Commander,
+  Viktor Szathmary, and contributors
+  IJG / Modified BSD 3-clause / zlib licences:
+  src/opencv/3rdparty/libjpeg-turbo/LICENSE.md and README.ijg
+
+libtiff 4.7.2 (src/opencv/3rdparty/libtiff)
+  Copyright (c) 1988-1997 Sam Leffler
+  Copyright (c) 1991-1997 Silicon Graphics, Inc., and contributors
+  LibTIFF licence: src/opencv/3rdparty/libtiff/LICENSE.md
+
+libwebp (src/opencv/3rdparty/libwebp)
+  Copyright (c) 2010, Google Inc. All rights reserved.
+  BSD 3-clause licence: src/opencv/3rdparty/libwebp/COPYING
+
+Intel IPP-ICV and IPP Integration Wrappers (x86-64 Linux and macOS only;
+downloaded by OpenCV's CMake script when the package is built unless
+ROPENCVLIB_IPP=OFF, and not shipped in the source repository)
+  Copyright (C) 1997 Intel Corporation
+  Intel Simplified Software License (October 2022), permitting unmodified
+  binary redistribution with the copyright notice and EULA terms: installed as
+  opencv/licenses/opencv5/ippicv-EULA.txt and ippiw-EULA.txt
